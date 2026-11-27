@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { CardFx } from "@/components/CardFx";
 import { ArrowRight, Briefcase } from "lucide-react";
 import { experiences } from "@/data/experience";
+import { CompanyLogo } from "@/components/CompanyLogo";
 
 export function ExperiencePreview() {
   return (
@@ -50,8 +51,17 @@ export function ExperiencePreview() {
           >
             <CardFx />
             <div className="relative z-10">
-              <div className="mb-2 flex items-start gap-2">
-                <Briefcase className="mt-1 size-4 shrink-0 text-accent" />
+              <div className="mb-2 flex items-start gap-3">
+                {exp.logo ? (
+                  <CompanyLogo
+                    src={exp.logo}
+                    company={exp.company}
+                    bleed={exp.logoBleed}
+                    size="sm"
+                  />
+                ) : (
+                  <Briefcase className="mt-1 size-4 shrink-0 text-accent" />
+                )}
                 <div className="flex-1">
                   <h3 className="text-base font-semibold leading-tight">
                     {exp.role}

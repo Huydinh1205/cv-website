@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { experiences } from "@/data/experience";
 import { Section } from "./Section";
+import { CompanyLogo } from "@/components/CompanyLogo";
 
 export function Experience() {
   return (
@@ -18,14 +19,26 @@ export function Experience() {
             className="mb-10 ml-6 last:mb-0"
           >
             <span className="absolute -left-1.5 mt-1.5 size-3 rounded-full bg-accent ring-4 ring-background" />
-            <div className="mb-1 flex flex-wrap items-baseline gap-x-3">
-              <h3 className="text-lg font-semibold">{exp.role}</h3>
-              <span className="text-sm text-muted-foreground">@ {exp.company}</span>
+            <div className="flex items-start gap-3">
+              {exp.logo ? (
+                <CompanyLogo
+                  src={exp.logo}
+                  company={exp.company}
+                  bleed={exp.logoBleed}
+                  className="mt-0.5"
+                />
+              ) : null}
+              <div className="min-w-0 flex-1">
+                <div className="mb-1 flex flex-wrap items-baseline gap-x-3">
+                  <h3 className="text-lg font-semibold">{exp.role}</h3>
+                  <span className="text-sm text-muted-foreground">@ {exp.company}</span>
+                </div>
+                <p className="font-mono text-xs text-muted-foreground">
+                  {exp.period}
+                  {exp.location ? ` · ${exp.location}` : ""}
+                </p>
+              </div>
             </div>
-            <p className="font-mono text-xs text-muted-foreground">
-              {exp.period}
-              {exp.location ? ` · ${exp.location}` : ""}
-            </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               {exp.description}
             </p>
